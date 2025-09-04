@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>متجري بالعمولة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🛍️ متجري للتسويق بالعمولة</h1>
+    <div id="products" class="grid"></div>
+  </div>
+
+  <script src="products.js"></script>
+  <script>
+    const container = document.getElementById("products");
+
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}">
+        <h2>${p.name}</h2>
+        <p>$${p.price}</p>
+        <a href="${p.affiliateUrl}" target="_blank">اشترِ الآن</a>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
